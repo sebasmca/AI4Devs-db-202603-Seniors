@@ -32,3 +32,16 @@ Partiendo del análisis realizado anteriormente, procede a sustituir @backend/pr
 Usa el MCP DBHub para inspeccionar la base de datos PostgreSQL local.
 Verifica que las tablas nuevas existen, que las claves foráneas están creadas y que hay índices sobre las foreign keys y campos de búsqueda principales.
 Devuelve un resumen de inconsistencias si las hay.
+
+## Prompt 5
+
+Usa la la skill de db-verification para audita los índices del esquema actual (tablas nuevas + legacy).
+Detecta carencias, redundancias y oportunidades de mejora.
+
+No asumas datos ficticios: usa introspección real si es posible.
+
+Devuelve:
+- problemas detectados
+- recomendaciones priorizadas
+- SQL sugerido
+- cambios en Prisma (si aplica)

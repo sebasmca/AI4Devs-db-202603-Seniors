@@ -57,7 +57,6 @@ model InterviewStep {
   interviews      Interview[]
 
   @@unique([interviewFlowId, orderIndex])
-  @@index([interviewFlowId])
   @@index([interviewTypeId])
 }
 
@@ -112,7 +111,6 @@ model Application {
   interviews      Interview[]
 
   @@unique([positionId, candidateId])
-  @@index([positionId])
   @@index([candidateId])
 }
 
@@ -130,7 +128,6 @@ model Interview {
   employee        Employee      @relation(fields: [employeeId], references: [id], onDelete: Restrict)
 
   @@unique([applicationId, interviewStepId])
-  @@index([applicationId])
   @@index([interviewStepId])
   @@index([employeeId])
 }
@@ -143,6 +140,8 @@ model Education {
   endDate     DateTime?
   candidateId Int
   candidate   Candidate @relation(fields: [candidateId], references: [id])
+
+  @@index([candidateId])
 }
 
 model WorkExperience {
@@ -154,6 +153,8 @@ model WorkExperience {
   endDate     DateTime?
   candidateId Int
   candidate   Candidate @relation(fields: [candidateId], references: [id])
+
+  @@index([candidateId])
 }
 
 model Resume {
@@ -163,4 +164,6 @@ model Resume {
   uploadDate  DateTime
   candidateId Int
   candidate   Candidate @relation(fields: [candidateId], references: [id])
+
+  @@index([candidateId])
 }
