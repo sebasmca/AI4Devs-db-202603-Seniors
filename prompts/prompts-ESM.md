@@ -45,3 +45,15 @@ Devuelve:
 - recomendaciones priorizadas
 - SQL sugerido
 - cambios en Prisma (si aplica)
+
+## Prompt 6
+
+Añade un candidato a la base de datos usando @post-candidate-body.json  y DBHub MCP
+
+## Prompt 7
+
+Audita la seguridad de la base de datos usando la skill db-security
+
+## Prompt 8
+
+De los resultados de la auditoría, de momento sólo implementaremos logging mínimo de seguridad: conexiones/desconexiones y consultas lentas.
